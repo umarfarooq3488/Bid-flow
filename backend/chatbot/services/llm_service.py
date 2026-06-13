@@ -32,6 +32,14 @@ from chatbot.models.api_models import RAGConfig
 logger = logging.getLogger(__name__)
 
 
+def _embedding_kwargs(api_key: str) -> Dict[str, Any]:
+    return {
+        "api_key": api_key,
+        "model": settings.embedding_model,
+        "dimensions": settings.embedding_dimensions,
+    }
+
+
 class LLMConnectionPool:
     """Manages a pool of LLM connections for better performance"""
 
@@ -64,7 +72,7 @@ class LLMConnectionPool:
             for i in range(min(self.pool_size, max(1, len(api_keys) * 2))):
                 api_key = api_keys[i % len(api_keys)]
                 llm = ChatOpenAI(
-                    model=getattr(settings, 'llm_model', 'gpt-4o-mini'),
+                    model=settings.llm_model,
                     openai_api_key=api_key,
                     temperature=getattr(settings, 'llm_temperature', 0.2),
                 )
@@ -110,15 +118,13 @@ class EmbeddingService:
                 if self._embeddings is None:
                     # Use the first available API key
                     try:
-                        self._embeddings = OpenAIEmbeddings(
-                            openai_api_key=api_keys[0],
-                            model="text-embedding-3-small",
-                        )
+                        self._embeddings = OpenAIEmbeddings(**_embedding_kwargs(api_keys[0]))
                     except TypeError:
                         # Some versions accept api_key param named differently; fallback
                         self._embeddings = OpenAIEmbeddings(
-                            api_key=api_keys[0],
-                            model="text-embedding-3-small",
+                            openai_api_key=api_keys[0],
+                            model=settings.embedding_model,
+                            dimensions=settings.embedding_dimensions,
                         )
         return self._embeddings
 
@@ -143,7 +149,11 @@ class LLMService:
         api_key = os.getenv("OPENAI_API_KEY")
         if not api_key:
             raise ValueError("OPENAI_API_KEY not found in environment variables")
-        return ChatOpenAI(model="gpt-4o-mini", temperature=0.2)
+        return ChatOpenAI(
+            model=settings.llm_model,
+            openai_api_key=api_key,
+            temperature=0.2,
+        )
 
     async def create_rag_chain(self, retriever, config: Optional[RAGConfig] = None):
         """

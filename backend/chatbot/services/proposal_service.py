@@ -496,7 +496,7 @@ class ProposalService:
         if not api_key:
             raise ValueError("No proposal LLM API key configured")
         return ChatOpenAI(
-            model=os.getenv("OPENAI_PROPOSAL_MODEL", "gpt-4o-mini"),
+            model=os.getenv("OPENAI_PROPOSAL_MODEL") or settings.proposal_model,
             openai_api_key=api_key,
             temperature=0.2,
         )

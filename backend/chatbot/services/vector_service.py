@@ -70,7 +70,8 @@ class VectorStoreService:
                 raise ValueError("OPENAI_API_KEY not found in environment variables")
             self.embeddings = OpenAIEmbeddings(
                 api_key=openai_api_key,
-                model="text-embedding-3-small",
+                model=settings.embedding_model,
+                dimensions=settings.embedding_dimensions,
             )
 
             # Ensure the shared index exists on startup
@@ -94,7 +95,7 @@ class VectorStoreService:
                 None,
                 lambda: self.pc.create_index(
                     name=index_name,
-                    dimension=1536,
+                    dimension=settings.embedding_dimensions,
                     metric="cosine",
                     spec=ServerlessSpec(
                         cloud=settings.pinecone_cloud or "aws",
@@ -587,7 +588,7 @@ class VectorStoreService:
         so the vector is guaranteed to be non-zero and avoids being rounded
         to zero by any float16 or quantized representation on Pinecone's server.
         """
-        v = [0.0] * 1536
+        v = [0.0] * settings.embedding_dimensions
         v[0] = 1.0
         return v
 

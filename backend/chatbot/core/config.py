@@ -35,8 +35,10 @@ class Settings(BaseSettings):
     chunk_overlap: int = 200
 
     # LLM Configuration
-    llm_model: str = "gpt-4o-mini"
-    embedding_model: str = "text-embedding-3-small"
+    llm_model: str = "gpt-4o"
+    proposal_model: str = "gpt-4o"
+    embedding_model: str = "text-embedding-3-large"
+    embedding_dimensions: int = 1536
     llm_temperature: float = 0.7
 
     # Performance Configuration
