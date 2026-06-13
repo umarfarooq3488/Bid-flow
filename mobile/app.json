@@ -1,0 +1,28 @@
+{
+  "expo": {
+    "name": "BidFlow",
+    "slug": "bidflow",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "scheme": "bidflow",
+    "userInterfaceStyle": "light",
+    "assetBundlePatterns": ["**/*"],
+    "ios": {
+      "supportsTablet": true,
+      "bundleIdentifier": "com.bidflow.mobile"
+    },
+    "android": {
+      "package": "com.bidflow.mobile"
+    },
+    "web": {
+      "bundler": "metro",
+      "output": "static"
+    },
+    "plugins": [
+      "expo-router"
+    ],
+    "experiments": {
+      "typedRoutes": true
+    }
+  }
+}

@@ -1,0 +1,114 @@
+@import 'tailwindcss';
+@import 'tw-animate-css';
+@import 'shadcn/tailwind.css';
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --font-heading: var(--font-sans);
+  --font-sans: var(--font-inter), 'Inter Fallback', system-ui, sans-serif;
+  --font-mono: var(--font-jetbrains-mono), 'JetBrains Mono Fallback', monospace;
+
+  /* BidFlow brand tokens */
+  --color-brand-dark: #0f1629;
+  --color-brand-mid: #1a2744;
+  --color-brand-surface: #1e2f52;
+  --color-brand-accent: #3b7bf6;
+  --color-brand-accent2: #6c4ff6;
+  --color-success: #22c55e;
+  --color-warning: #f59e0b;
+  --color-danger: #ef4444;
+  --color-info: #38bdf8;
+  --color-text-primary: #f0f4ff;
+  --color-text-secondary: #94a3b8;
+  --color-text-muted: #4a5568;
+  --color-border-brand: #2a3a60;
+  --color-border-subtle: #1e2d4a;
+
+  --color-sidebar-ring: var(--sidebar-ring);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar: var(--sidebar);
+  --color-chart-5: var(--chart-5);
+  --color-chart-4: var(--chart-4);
+  --color-chart-3: var(--chart-3);
+  --color-chart-2: var(--chart-2);
+  --color-chart-1: var(--chart-1);
+  --color-ring: var(--ring);
+  --color-input: var(--input);
+  --color-border: var(--border);
+  --color-destructive: var(--destructive);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-accent: var(--accent);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-muted: var(--muted);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-secondary: var(--secondary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary: var(--primary);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-popover: var(--popover);
+  --color-card-foreground: var(--card-foreground);
+  --color-card: var(--card);
+  --color-foreground: var(--foreground);
+  --color-background: var(--background);
+  --radius-sm: calc(var(--radius) * 0.6);
+  --radius-md: calc(var(--radius) * 0.8);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.4);
+  --radius-2xl: calc(var(--radius) * 1.8);
+  --radius-3xl: calc(var(--radius) * 2.2);
+  --radius-4xl: calc(var(--radius) * 2.6);
+}
+
+/* The entire app is dark navy themed (no light mode). */
+:root {
+  --background: #0f1629;
+  --foreground: #f0f4ff;
+  --card: #1a2744;
+  --card-foreground: #f0f4ff;
+  --popover: #1e2f52;
+  --popover-foreground: #f0f4ff;
+  --primary: #3b7bf6;
+  --primary-foreground: #f0f4ff;
+  --secondary: #1e2f52;
+  --secondary-foreground: #f0f4ff;
+  --muted: #1e2f52;
+  --muted-foreground: #94a3b8;
+  --accent: #1e2f52;
+  --accent-foreground: #f0f4ff;
+  --destructive: #ef4444;
+  --border: #2a3a60;
+  --input: #2a3a60;
+  --ring: #3b7bf6;
+  --chart-1: #3b7bf6;
+  --chart-2: #6c4ff6;
+  --chart-3: #38bdf8;
+  --chart-4: #22c55e;
+  --chart-5: #f59e0b;
+  --radius: 0.75rem;
+  --sidebar: #1a2744;
+  --sidebar-foreground: #f0f4ff;
+  --sidebar-primary: #3b7bf6;
+  --sidebar-primary-foreground: #f0f4ff;
+  --sidebar-accent: #1e2f52;
+  --sidebar-accent-foreground: #f0f4ff;
+  --sidebar-border: #2a3a60;
+  --sidebar-ring: #3b7bf6;
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply bg-background text-foreground;
+  }
+  html {
+    @apply font-sans;
+  }
+}

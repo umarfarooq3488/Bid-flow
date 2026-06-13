@@ -1,0 +1,38 @@
+# Web framework
+fastapi
+uvicorn[standard]
+
+# Environment & uploads
+python-dotenv
+python-multipart
+
+# Pydantic (EXPLICIT v2 SETUP)
+pydantic>=2.0,<3.0
+pydantic-settings
+
+# OpenAI
+openai
+
+# Firebase auth verification
+firebase-admin>=6.0.0
+
+# Auth utilities
+python-jose[cryptography]
+httpx
+
+# LangChain (LOCKED & COMPATIBLE)
+langchain==0.1.16
+langchain-core==0.1.48
+langchain-community==0.0.32
+langchain-openai==0.0.8
+
+# Vector store
+pinecone-client
+langchain-pinecone
+
+# Document loaders
+pypdf
+unstructured
+python-docx
+python-pptx
+docx2txt

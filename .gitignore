@@ -1,0 +1,58 @@
+# Local agent/tooling state
+.agents/
+.codex/
+
+# Environment and secrets
+.env
+.env.*
+!.env.example
+!.env.*.example
+*.pem
+*.key
+*.p12
+serviceAccount*.json
+credentials*.json
+chat_serviceAccount*.json
+backend/chat_serviceAccountKey.json
+
+# Dependencies and virtual environments
+node_modules/
+venv/
+.venv/
+env/
+
+# Python caches and test output
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+htmlcov/
+.coverage
+
+# JavaScript build output and caches
+.next/
+.expo/
+.vercel/
+dist/
+build/
+coverage/
+*.tsbuildinfo
+expo-env.d.ts
+
+# Logs
+logs/
+*.log
+npm-debug.log*
+yarn-debug.log*
+pnpm-debug.log*
+
+# OS/editor files
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/*
+!.vscode/extensions.json
+
+# Local archives/artifacts
+*.zip
